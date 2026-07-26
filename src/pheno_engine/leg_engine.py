@@ -15,7 +15,7 @@ Meios-passos (0.5) saem das bordas: começou caindo (cauda do ano anterior) / te
 """
 import numpy as np
 
-MONTHS = ["Out", "Nov", "Dez", "Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set"]
+MONTHS = ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"]
 
 
 def _prominence(nd):
