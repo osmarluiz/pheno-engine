@@ -6,7 +6,9 @@ e pelos experimentos do paper — UMA definição só dos eixos: intensidade (am
 nº de ciclos (ncyc fracionário), plantio/colheita (sos_k/eos_k), duração/pousio
 (wid_k / fal_k), atividade-na-seca (dry / dry_act).
 
-`derive_feat(nd, dc=None, floor, slope_min)` opera em nd (H,W,T) NDVI. Se dc é None,
+`derive_feat(nd, dc=None, floor, slope_min, leg_floor, leg_weight)` opera em nd (H,W,T) NDVI.
+As pernas de borda têm limiar e peso próprios: `leg_floor` (None = usa `floor`) e `leg_weight`
+(0.5 = meio ciclo, o padrão histórico; 1.0 = conta como ciclo inteiro). Se dc é None,
 computa dc = leg_engine.decompose(nd). Retorna dict com todos os campos.
 """
 import numpy as np
@@ -15,7 +17,7 @@ from ts_annotator.core import leg_engine as LE
 _FLOOR = 0.08
 
 
-def derive_feat(nd, dc=None, floor=_FLOOR, slope_min=0.0):
+def derive_feat(nd, dc=None, floor=_FLOOR, slope_min=0.0, leg_floor=None, leg_weight=0.5):
     """Modelo POR-CORCOVA rule-free. Corcovas = picos com proeminência >= piso de ruído
     (funde platôs). Além das 3 corcovas interiores (amp/pico/início/fim), extrai os MEIOS de
     borda — ½início (começou caindo) e ½fim (terminou subindo) — com amplitude, os SLOPES da
@@ -111,7 +113,14 @@ def derive_feat(nd, dc=None, floor=_FLOOR, slope_min=0.0):
     ts_e = (np.where(ii >= el[..., None], nd, np.inf).argmin(2)).astype(np.float32)  # vale do ½fim
     fal_e = np.where(np.isfinite(eos_last) & (he_amp > 1e-6), np.clip(ts_e - el, 0, None), np.nan)
 
-    ncyc = npk + 0.5 * (hs_amp >= floor) + 0.5 * (he_amp >= floor)
+    # Pernas de borda tem regra PROPRIA. Calibrado contra anotacao especializada
+    # (experiments/fig04_anchor/edge_legs_rule.py, repo crop-continuum-paper): as populacoes sao
+    # opostas -- pico interior candidato e' majoritariamente sinal (proeminencia mediana 0,53),
+    # perna candidata e' ~94% ruido (amplitude mediana 0,06) -- entao a barra de evidencia difere.
+    # E o que passa numa barra alta nao e' fragmento: conta como ciclo INTEIRO.
+    # Defaults reproduzem o comportamento antigo (leg_floor=floor, leg_weight=0.5).
+    lf = floor if leg_floor is None else leg_floor
+    ncyc = npk + leg_weight * (hs_amp >= lf) + leg_weight * (he_amp >= lf)
     return dict(base=base, mx=mx, amp=amp, dry=dry, wet=wet, dry_wet=dry_wet, dry_act=dry_act,
                 npk=npk, ncyc=ncyc,
                 a1=a1, m1=m1, sos1=sos1, eos1=eos1, wid1=wid1, slp1=slp1,
