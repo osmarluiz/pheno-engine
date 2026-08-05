@@ -12,7 +12,7 @@ As pernas de borda têm limiar e peso próprios: `leg_floor` (None = usa `floor`
 computa dc = leg_engine.decompose(nd). Retorna dict com todos os campos.
 """
 import numpy as np
-from ts_annotator.core import leg_engine as LE
+from pheno_engine import leg_engine as LE
 
 _FLOOR = 0.08
 

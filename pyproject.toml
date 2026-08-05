@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pheno-engine"
+version = "0.1.0"
+description = "Per-cycle, rule-free phenometry engine for NDVI time series"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+# ⚠️ numpy E' A UNICA DEPENDENCIA, e isso e' o ponto do pacote. O motor vivia dentro de uma aplicacao
+# Qt de anotacao, entao reproduzir um numero do artigo exigia instalar uma GUI para obter 200 linhas
+# de numpy. Nada aqui pode voltar a puxar interface, raster ou I/O.
+dependencies = ["numpy>=1.20"]
+authors = [{ name = "Osmar Luiz Ferreira de Carvalho", email = "osmarlfcarvalho@gmail.com" }]
+keywords = ["phenology", "phenometrics", "NDVI", "time series", "cropping intensity", "remote sensing"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: GIS",
+  "Intended Audience :: Science/Research",
+]
+
+[project.urls]
+Homepage = "https://github.com/osmarluiz/pheno-engine"
+Annotator = "https://github.com/osmarluiz/ts-annotator"
+Navigator = "https://github.com/osmarluiz/cycle-navigator"
+Paper = "https://github.com/osmarluiz/crop-continuum-paper"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
