@@ -26,7 +26,6 @@ classifiers = [
 Homepage = "https://github.com/osmarluiz/pheno-engine"
 Annotator = "https://github.com/osmarluiz/ts-annotator"
 Navigator = "https://github.com/osmarluiz/cycle-navigator"
-Paper = "https://github.com/osmarluiz/crop-continuum-paper"
 
 [project.optional-dependencies]
 test = ["pytest>=7"]

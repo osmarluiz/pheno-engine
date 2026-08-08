@@ -114,7 +114,7 @@ def derive_feat(nd, dc=None, floor=_FLOOR, slope_min=0.0, leg_floor=None, leg_we
     fal_e = np.where(np.isfinite(eos_last) & (he_amp > 1e-6), np.clip(ts_e - el, 0, None), np.nan)
 
     # Pernas de borda tem regra PROPRIA. Calibrado contra anotacao especializada
-    # (experiments/fig04_anchor/edge_legs_rule.py, repo crop-continuum-paper): as populacoes sao
+    # (experimento edge_legs_rule, na analise que motivou o pacote): as populacoes sao
     # opostas -- pico interior candidato e' majoritariamente sinal (proeminencia mediana 0,53),
     # perna candidata e' ~94% ruido (amplitude mediana 0,06) -- entao a barra de evidencia difere.
     # E o que passa numa barra alta nao e' fragmento: conta como ciclo INTEIRO.
